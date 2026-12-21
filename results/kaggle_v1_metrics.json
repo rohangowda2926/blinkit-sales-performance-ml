@@ -1,0 +1,32 @@
+{
+  "dataset": "blinkit_marketing_performance.csv",
+  "train_rows": 4320,
+  "test_rows": 1080,
+  "train_through": "2024-07-08",
+  "test_from": "2024-07-09",
+  "features": [
+    "campaign_name",
+    "target_audience",
+    "channel",
+    "spend",
+    "month",
+    "day_of_week"
+  ],
+  "excluded_after_campaign": [
+    "roas",
+    "impressions",
+    "clicks",
+    "conversions"
+  ],
+  "baseline_median": {
+    "mae": 1968.6756,
+    "rmse": 2284.6543,
+    "r2": -0.0001
+  },
+  "random_forest": {
+    "mae": 1977.1203,
+    "rmse": 2307.7736,
+    "r2": -0.0205
+  },
+  "interpretation": "Observational prediction only; no causal marketing ROI claim."
+}
