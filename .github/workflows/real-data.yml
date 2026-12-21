@@ -1,0 +1,23 @@
+name: Real dataset evaluation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/real-data.yml
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt kagglehub
+      - run: python -m scripts.run_kaggle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: held-out-metrics
+          path: artifacts/metrics.json
+          retention-days: 30
